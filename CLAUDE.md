@@ -104,6 +104,12 @@ https://github.com/AndreyVasilchenko/Web_PsevdoSeoAgent (коммит `b458579`,
 - Перезапуск после правок: `docker compose up -d --build backend`, после
   правки nginx.conf/статики — `docker compose restart frontend`.
 
+**Проблема установки venv на 3.12** (WinError 5, протекание PYTHONPATH и т.п.)
+решена полностью и оформлена в глобальном скилле **`venv-python-version-fix`**
+(`D:\ClaudeCode\.claude\skills\venv-python-version-fix\SKILL.md`, вызывается
+как `/venv-python-version-fix`) — при похожих симптомах в других проектах
+использовать его, здесь не изобретать заново.
+
 ## Что ещё можно улучшить (не сделано)
 
 - Зафиксировать версии в requirements (кроме crewai всё «latest»).
