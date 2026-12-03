@@ -1,0 +1,14 @@
+# Line endings: normalize everything to LF in the repo (consistent across
+# Windows/Git Bash/Docker builds); text files are stored as-is on checkout
+# without CRLF conversion warnings.
+* text=auto eol=lf
+
+# Windows scripts must keep CRLF (cmd.exe requires it)
+*.bat text eol=crlf
+
+# Binary in runtime/ — never touch line endings
+*.pyd binary
+*.dll binary
+*.exe binary
+*.lib binary
+*.pdb binary
