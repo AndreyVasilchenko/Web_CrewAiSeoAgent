@@ -1,0 +1,23 @@
+# CrewAI-версия «Разработки SEO-ядра»: раздельный фронтенд (nginx) и бэкенд (FastAPI)
+# Сайт открывается на http://localhost:8002
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)\""]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    image: nginx:1.27-alpine
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8002:80"

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разработка SEO-ядра — CrewAI</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Разработка SEO-ядра</h1>
+      <p class="subtitle">CrewAI-агент проанализирует сайт и соберёт SEO-ядро с помощью GPT-6 Luna</p>
+    </header>
+
+    <form id="analyzeForm" class="controls">
+      <input id="urlInput" type="text" placeholder="https://example.com" autocomplete="url" required>
+      <button id="analyzeBtn" type="submit">Анализировать</button>
+    </form>
+
+    <div id="statusLine" class="status hidden"></div>
+
+    <section id="logSection" class="hidden">
+      <h2>Лог выполнения</h2>
+      <div id="log" class="log"></div>
+    </section>
+
+    <section id="resultSection" class="hidden">
+      <div class="result-header">
+        <h2>Итоговое SEO-ядро</h2>
+        <button id="downloadBtn" class="download" type="button">⬇️ Сохранить как .md</button>
+      </div>
+      <article id="result" class="result"></article>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Секреты
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Прочее
+.DS_Store

@@ -1,0 +1,198 @@
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #1c2530;
+  --muted: #6b7a8c;
+  --accent: #2563eb;
+  --border: #dde4ec;
+  --log-bg: #101822;
+  --log-text: #d5e2f0;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 16px 80px;
+}
+
+h1 { font-size: 1.9rem; margin: 0 0 6px; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; color: var(--muted); }
+
+.subtitle { margin: 0 0 28px; color: var(--muted); }
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#urlInput {
+  flex: 1;
+  padding: 13px 16px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color .15s;
+}
+
+#urlInput:focus { border-color: var(--accent); }
+
+#analyzeBtn {
+  padding: 13px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+#analyzeBtn:hover { opacity: .9; }
+#analyzeBtn:disabled { opacity: .5; cursor: not-allowed; }
+
+.status {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.hidden { display: none; }
+
+/* Лог выполнения — тёмная консоль */
+.log {
+  background: var(--log-bg);
+  color: var(--log-text);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: .88rem;
+  line-height: 1.55;
+  border-radius: var(--radius);
+  padding: 16px;
+  max-height: 420px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.log .step-title {
+  color: #7fb2ff;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.log .fade { opacity: .8; }
+
+/* Отступ между логом и блоком результата */
+#resultSection {
+  margin-top: 36px;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.result-header h2 { margin: 0; color: var(--muted); }
+
+.download {
+  padding: 9px 16px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #16a34a;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: filter .15s;
+}
+
+.download:hover { filter: brightness(1.1); }
+
+/* Итоговый результат */
+.result {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  font-size: .97rem;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+.result h1, .result h2, .result h3 { color: var(--text); margin: 18px 0 8px; }
+.result h1 { font-size: 1.25rem; }
+.result h2 { font-size: 1.1rem; color: var(--text); }
+.result ul, .result ol { margin: 8px 0; padding-left: 22px; }
+.result li { margin: 4px 0; }
+.result strong { color: var(--accent); }
+.result p { margin: 8px 0; }
+
+.result code {
+  background: #eef2f7;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+  font-size: .88em;
+}
+
+.result table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+  font-size: .9rem;
+}
+
+.result th, .result td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.result th { background: #eef3f9; }
+
+/* Результаты шагов в логе — те же таблицы, но в компактном тёмном стиле */
+.step-body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+.step-body table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: .84rem;
+}
+.step-body th, .step-body td {
+  border: 1px solid #2a3a4d;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.step-body th { background: #1b2836; color: #bcd7f5; }
+.step-body code {
+  background: #1b2836;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-family: Consolas, monospace;
+  font-size: .9em;
+}
+
+.error {
+  background: #fdecec;
+  color: #b91c1c;
+  border: 1px solid #f5c2c2;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
