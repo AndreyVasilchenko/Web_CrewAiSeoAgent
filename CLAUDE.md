@@ -17,6 +17,17 @@
 сайт на **http://localhost:8002**. LLM — `openai/gpt-6-luna` через ProxyAPI
 (`https://api.proxyapi.ru/v1`), ключ в `.env` (PROXYAPI_KEY).
 
+**Git/GitHub (с 2026-12-03):** репозиторий на GitHub —
+**https://github.com/AndreyVasilchenko/Web_CrewAiSeoAgent** (публичный,
+ветка `master` → origin/master). Пушится через credential `manager`
+(Windows Credential Manager, токен от GitHub Desktop/VS — его достаёт
+`git credential fill`; API-создание реп на кириллице в body падало HTTP 400, ASCII работает).
+История: `803c04e` — первый коммит (включая `runtime/` 71 Мб), `4135804` —
+`.gitattributes` (LF для текста, CRLF для .bat). В репо попали CLAUDE.md и
+ТЗ_CrewAi.txt; исключены `.env`, `.venv`. Сестринский проект первого «агента»:
+https://github.com/AndreyVasilchenko/Web_PsevdoSeoAgent (коммит `b458579`,
+там же `*.docx`, `seo-yadro-*.md`, `~$*` в .gitignore).
+
 ## Ключевые архитектурные решения (почему так)
 
 - **Мультиагентность настоящая** (по требованию пользователя): не один
